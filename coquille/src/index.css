@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  --color-creme: #FDF6EC;
+  --color-sauge: #4F9D8C;
+  --color-corail: #F4A679;
+  --color-soleil: #F6C945;
+  --color-nuit: #30384A;
+  --font-titre: "Fredoka", sans-serif;
+  --font-sans: "Nunito", sans-serif;
+}
+
+body { @apply bg-creme text-nuit font-sans font-medium; }
+h1, h2, h3 { @apply font-titre font-semibold; }
+:focus-visible { outline: 3px solid var(--color-nuit); outline-offset: 3px; }
+
+@layer components {
+  .galet { border-radius: 2.5rem 1.25rem 2.25rem 1.5rem; }
+  .coque { border-radius: 3rem 3rem 1.25rem 1.25rem; }
+  .goutte { border-radius: 58% 42% 55% 45% / 48% 56% 44% 52%; }
+
+  .carte { @apply bg-white p-5; border-radius: 2.5rem 1.25rem 2.25rem 1.5rem; }
+  .bouton {
+    @apply font-titre inline-flex cursor-pointer items-center justify-center gap-2 px-6 py-3 text-lg font-semibold;
+    border-radius: 1.75rem 1.25rem 1.75rem 1.25rem;
+    transition: transform .2s;
+  }
+  .bouton:hover { transform: translateY(-2px); }
+  .bouton:disabled { @apply cursor-default opacity-60; transform: none; }
+  .bouton-sauge { @apply bg-sauge text-white; }
+  .bouton-corail { @apply bg-corail text-nuit; }
+  .bouton-soleil { @apply bg-soleil text-nuit; }
+  .bouton-discret { @apply text-nuit bg-nuit/5; }
+  .champ { @apply w-full border-2 border-nuit/15 bg-creme px-4 py-3; border-radius: 1rem 1.5rem 1rem 1.5rem; }
+  .erreur { @apply bg-corail/30 px-4 py-2 font-bold; border-radius: .75rem 1.25rem; }
+}
+
+@keyframes flotter { 50% { transform: translateY(-8px); } }
+@keyframes balancer { 25% { transform: rotate(-6deg); } 75% { transform: rotate(6deg); } }
+@keyframes respirer { 50% { transform: scale(1.08); } }
+@keyframes pencher { 50% { transform: translateY(6px) rotate(-4deg); } }
+@keyframes trembler { 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
+@keyframes apparaitre { from { opacity: 0; transform: translateY(14px); } }
+@keyframes scintiller { 50% { opacity: .65; transform: scale(1.1) rotate(8deg); } }
+@keyframes tomber { from { transform: translateY(-10vh); } to { transform: translateY(105vh) rotate(240deg); } }
+
+.anim-flotter { animation: flotter 4s ease-in-out infinite; }
+.anim-joyeux { animation: flotter 1.2s ease-in-out 3; }
+.anim-calme { animation: respirer 3.5s ease-in-out 2; }
+.anim-triste { animation: pencher 2.5s ease-in-out 2; }
+.anim-colere { animation: trembler .8s ease-in-out 3; }
+.anim-inquiet { animation: balancer 1.6s ease-in-out 2; }
+.anim-fatigue { animation: pencher 4s ease-in-out 1; }
+.anim-apparaitre { animation: apparaitre .6s ease-out both; }
+.anim-scintiller { animation: scintiller 2.5s ease-in-out infinite; }
+.confetti { position: fixed; top: 0; pointer-events: none; animation: tomber 5s linear both; }
+
+/* Mode calme et réglage système : plus de mouvement */
+.calme *, .calme *::before, .calme *::after { animation: none !important; transition: none !important; }
+.calme .confetti { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .confetti { display: none; }
+}
